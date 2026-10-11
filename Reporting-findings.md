@@ -1,46 +1,46 @@
-# Registrar hallazgos que un equipo pueda reproducir y corregir
+# Reporting accessibility findings teams can reproduce and fix
 
-Un informe útil describe el problema observado, a quién y a qué tarea puede afectar, cómo reproducirlo, la evidencia y el resultado esperado. Vincular un criterio WCAG ayuda a explicar la barrera, pero no reemplaza los pasos ni la evidencia.
+A useful report describes the observed problem, who and what task may be affected, how to reproduce it, the evidence, and the expected result. Linking a WCAG criterion can explain the barrier, but does not replace steps or evidence.
 
-## Plantilla de hallazgo
+## Finding template
 
-**Título:** [componente/acción] — [barrera observable]  
-**Producto y alcance:** [URL/página, ambiente, versión/build, componente]  
-**Entorno:** [navegador, versión, sistema operativo, viewport, tecnología de asistencia si aplica]  
-**Estado previo:** [página inicial, modal abierto, validación, foco, etc.]  
-**Pasos para reproducir:**  
-1. [acción y tecla/puntero]  
-2. [acción]  
-3. [resultado observado]
+**Title:** [component/action] — [observable barrier]  
+**Product and scope:** [URL/page, environment, version/build, component]  
+**Environment:** [browser/version, operating system, viewport, assistive technology if relevant]  
+**Precondition:** [starting page, open dialog, validation state, focus, etc.]  
+**Steps to reproduce:**  
+1. [action and key/pointer]  
+2. [action]  
+3. [observed result]
 
-**Resultado actual:** [qué ocurrió, selector o región afectada, mensaje exacto]  
-**Resultado esperado:** [qué necesita poder percibir o hacer la persona]  
-**Criterio relacionado:** [ID, nombre, versión/nivel WCAG; candidato hasta verificar]  
-**Impacto en la tarea:** [barrera concreta; no asumir experiencia de todas las personas]  
-**Evidencia:** [captura/video/log/reporte; URL final y estado; proteger datos personales]  
-**Alcance:** [estados/páginas comprobados y no comprobados]  
-**Recomendación inicial:** [cambio a investigar; no prescribir color si fondo/contexto no se conocen]  
-**Validación posterior:** [mismos pasos, resultado y regresiones a comprobar]
+**Actual result:** [what happened, affected selector/region, exact message]  
+**Expected result:** [what the person needs to perceive or do]  
+**Related criterion:** [ID, name, WCAG version/level; candidate until verified]  
+**Task impact:** [specific barrier; do not assume every person has the same experience]  
+**Evidence:** [screenshot/video/log/report; final URL and state; protect personal data]  
+**Coverage:** [pages/states checked and not checked]  
+**Initial recommendation:** [change to investigate; do not prescribe color without knowing background/context]  
+**Post-fix validation:** [same steps, result, and regressions to check]
 
-## Priorización
+## Prioritization
 
-Priorizá con el equipo según bloqueo de tareas esenciales, alcance, frecuencia, usuarios afectados, alternativa disponible y riesgo de regresión. Registrá por separado el impacto técnico que axe asigna, el criterio WCAG relacionado y la prioridad del producto. No traduzcas automáticamente “critical/serious” de axe a severidad final sin contexto.
+Prioritize with the team based on whether essential tasks are blocked, scope, frequency, affected users, available alternatives, and regression risk. Record axe's technical impact, the related WCAG criterion, and product priority separately. Do not automatically map axe's “critical/serious” impact to final severity without context.
 
-## Buenas prácticas de evidencia
+## Evidence practices
 
-- Usá pasos concretos; anotá si el problema depende de zoom, viewport, estado o interacción.
-- Capturas complementan, pero no reemplazan texto, ratio, navegación observada o secuencia de teclas.
-- Para contraste, registrá colores, ratio, tipo de contenido y fondo real; indica si el dato procede de axe o de medición manual.
-- Para teclado/lector, anotá tecla/comando y anuncio observable; describe navegador y tecnología de asistencia.
-- Evitá datos sensibles, identificadores reales, información bancaria y secretos en reportes públicos.
-- Si no se reproduce, la regla no aplica o el resultado es incompleto, documentá la incertidumbre en vez de cerrar como confirmado.
+- Use concrete steps; note whether the issue depends on zoom, viewport, state, or interaction.
+- Screenshots are supplementary; they do not replace text, measured ratio, observed navigation, or a key sequence.
+- For contrast, record colors, ratio, content type, and actual background; state whether the evidence came from axe or manual measurement.
+- For keyboard/screen-reader issues, record the key/command and observable announcement; identify the browser and assistive technology.
+- Avoid sensitive data, real identifiers, banking information, and secrets in public reports.
+- If the issue cannot be reproduced, the rule is inapplicable, or the result is incomplete, document the uncertainty instead of marking it confirmed.
 
-## Después de corregir
+## After a fix
 
-Repite la reproducción con el mismo entorno y estado; confirma el arreglo y explora estados relacionados. Una corrección visual puede afectar hover, foco, tema oscuro o contenido superpuesto. Reejecutar axe aporta evidencia adicional, pero no valida por sí solo experiencia de usuario ni conformidad integral.
+Repeat the reproduction with the same environment and state; confirm the fix and explore related states. A visual change may affect hover, focus, dark theme, or overlapping content. Rerunning axe adds evidence but does not by itself validate user experience or overall conformance.
 
-## Referencias
+## References
 
-- W3C, plantilla de evaluación: https://www.w3.org/WAI/test-evaluate/report-template/
+- W3C, evaluation report template: https://www.w3.org/WAI/test-evaluate/report-template/
 - WCAG-EM: https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/
-- WAI, evaluación combinando experiencia: https://www.w3.org/WAI/test-evaluate/combined-expertise/
+- WAI, combining expertise: https://www.w3.org/WAI/test-evaluate/combined-expertise/
