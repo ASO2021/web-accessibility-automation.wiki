@@ -1,64 +1,64 @@
-# Guía de uso de este repositorio
+# Project guide
 
-Este proyecto Python usa Selenium, pytest y una copia local de axe-core para ejecutar comprobaciones automatizadas sobre páginas web. Está pensado como punto de partida y herramienta de aprendizaje; los reportes no certifican conformidad WCAG.
+This Python project uses Selenium, pytest, and a locally bundled copy of axe-core to run automated checks on web pages. It is an educational starting point and testing aid; its reports do not certify WCAG conformance.
 
-## Requisitos y preparación
+## Requirements and setup
 
-El README del repositorio indica Python 3.10 o superior y Google Chrome. Instala dependencias desde la raíz con “pip install -r requirements.txt”. Los requisitos incluyen Selenium, pytest, pytest-html y openpyxl. Selenium Manager resuelve el controlador del navegador durante ejecución cuando el entorno lo permite.
+The repository README specifies Python 3.10 or later and Google Chrome. From the project root, install dependencies with `pip install -r requirements.txt`. Requirements include Selenium, pytest, pytest-html, and openpyxl. Selenium Manager resolves the browser driver at runtime when the environment permits.
 
-## Comandos principales
+## Main commands
 
-- Escaneo WCAG configurado, visible: “python scan.py https://example.com/”.
-- Escaneo completo en modo headless: “python scan.py https://example.com/ --headless”.
-- Escaneo de contraste de texto: “python scan_contrast.py https://example.com/”.
-- Nombre de archivos propio: agrega “--name nombre_del_reporte”.
-- Solo pruebas unitarias: “pytest -m unit”.
-- Recorrido teclado: “pytest -m keyboard”.
-- Auditoría SauceDemo: “pytest -m audit”.
-- Comparación demo W3C antes/después: “pytest -m demo”.
-- Suite completa: “pytest”.
-- Hacer más observables acciones en pruebas: “pytest --slow-mo 3”.
+- Run the configured WCAG scan with a visible browser: `python scan.py https://example.com/`.
+- Run the scan headlessly: `python scan.py https://example.com/ --headless`.
+- Run the text-contrast scan: `python scan_contrast.py https://example.com/`.
+- Choose an output name: add `--name report_name`.
+- Run unit tests only: `pytest -m unit`.
+- Run keyboard tests: `pytest -m keyboard`.
+- Run the SauceDemo audit: `pytest -m audit`.
+- Run the W3C before/after demo comparison: `pytest -m demo`.
+- Run the full suite: `pytest`.
+- Slow down pytest browser actions for observation: `pytest --slow-mo 3`.
 
-Los escaneos CLI muestran el navegador por defecto; “--headless” lo oculta. Las opciones de pytest están en conftest.py. El escaneo inspecciona el DOM y estado presentes al correr axe; no abre por sí mismo todos los menús ni completa todas las rutas de una aplicación.
+The CLI scans show the browser by default; `--headless` hides it. Pytest options are defined in `conftest.py`. A scan evaluates the DOM and state present when axe runs; it does not open every menu or complete every application flow on its own.
 
-## Qué generan los escaneos
+## Scan outputs
 
-En reports/accessibility/ se guardan:
+Reports are written to `reports/accessibility/`:
 
-- HTML: resumen visual, errores y, para contraste, pares y sugerencias.
-- JSON: resumen, violaciones y auditoría de contraste serializada.
-- XLSX: hojas Resumen, Hallazgos, Contraste y Paleta.
-- suggestions.css: overrides propuestos para contrastes con datos HEX compatibles.
+- HTML: visual summary and findings; the contrast scan also includes pairs and suggestions.
+- JSON: summary, violations, and serialized contrast audit.
+- XLSX: Summary, Findings, Contrast, and Palette sheets.
+- `suggestions.css`: proposed overrides for contrast pairs with compatible HEX data.
 
-Las propuestas CSS no se inyectan ni se aplican automáticamente. Revisá contexto, selectores, cascada, responsive y estados interactivos. Archivos de reportes y el informe de pytest están ignorados por Git en esta configuración.
+CSS proposals are not injected or applied automatically. Review their context, selectors, cascade, responsive behavior, and interaction states. In this configuration, report files and the pytest report are ignored by Git.
 
-## Configuración
+## Configuration
 
-config/settings.py contiene navegador por defecto, tamaño de ventana, timeouts, WCAG_TAGS, URLs de demostración y carpeta de reportes. Las credenciales de SauceDemo usan variables de entorno SAUCE_USER y SAUCE_PASSWORD con valores de demostración por defecto; no uses credenciales reales ni las publiques. Para otro navegador, pytest admite “--browser firefox” o “--browser edge”.
+`config/settings.py` contains the default browser, window size, timeouts, `WCAG_TAGS`, demo URLs, and report directory. SauceDemo credentials use the `SAUCE_USER` and `SAUCE_PASSWORD` environment variables, with demo defaults; do not use or publish real credentials. For another browser, pytest accepts `--browser firefox` or `--browser edge`.
 
-## Pruebas y CI
+## Tests and CI
 
-Los tests están marcados como unit, demo, audit o keyboard. El workflow .github/workflows/accessibility-tests.yml corre pruebas unitarias y pruebas de navegador headless en GitHub Actions y carga los reportes como artefacto incluso si el job falla. Un job verde confirma que esos checks codificados terminaron bien; no es una certificación WCAG.
+Tests are marked `unit`, `demo`, `audit`, or `keyboard`. The workflow `.github/workflows/accessibility-tests.yml` runs unit tests and headless browser tests in GitHub Actions and uploads reports as an artifact even if the job fails. A green job means those encoded checks completed successfully; it is not WCAG certification.
 
-## Estructura
+## Project structure
 
-| Ruta | Responsabilidad |
+| Path | Responsibility |
 | --- | --- |
-| scan.py | CLI de escaneo WCAG configurado. |
-| scan_contrast.py | CLI para regla de contraste de texto. |
-| config/settings.py | Opciones, etiquetas, URLs de demo y timeouts. |
-| conftest.py | Opciones pytest, navegador y fixtures de escaneo. |
-| utils/axe.py | Inyección y ejecución de axe-core. |
-| utils/report.py | Resumen, sugerencias y formatos HTML/JSON/XLSX/CSS. |
-| tests/ | Pruebas de reporte, teclado, auditoría y demo comparativa. |
-| vendor/axe.min.js | Versión de axe-core incluida localmente. |
+| `scan.py` | CLI for the configured WCAG scan. |
+| `scan_contrast.py` | CLI for the text-contrast rule. |
+| `config/settings.py` | Options, tags, demo URLs, and timeouts. |
+| `conftest.py` | Pytest options, browser, and scan fixtures. |
+| `utils/axe.py` | Injects and runs axe-core. |
+| `utils/report.py` | Summary, suggestions, and HTML/JSON/XLSX/CSS formats. |
+| `tests/` | Report, keyboard, audit, and demo comparison tests. |
+| `vendor/axe.min.js` | Bundled axe-core version. |
 
-## Límites conocidos
+## Known limitations
 
-- Un escaneo analiza solo la página y estado alcanzados; contenido lazy, diálogos cerrados, iframes, Shadow DOM o estados no activados pueden quedar fuera o necesitar revisión.
-- La regla automática de color-contrast no es un inventario de todos los colores gráficos y puede dejar casos incomplete.
-- Selectores sugeridos pueden ser frágiles y no equivalen a arreglar el sistema de diseño.
-- La automatización no puede valorar por completo significado de alternativas, calidad de contenido, facilidad de uso, experiencia real con tecnologías de asistencia o todos los criterios WCAG.
-- El sitio externo, navegador, red, cookies y contenido cambian; los resultados pueden variar por ejecución.
+- A scan covers only the page and state reached; lazy content, closed dialogs, iframes, Shadow DOM, or inactive states may be missed or need further review.
+- The automated text-contrast rule is not an inventory of all graphical colors and may return incomplete cases.
+- Suggested selectors can be fragile and are not a fix to the design system.
+- Automation cannot fully assess the meaning of alternatives, content quality, ease of use, real assistive-technology experience, or every WCAG criterion.
+- External sites, browsers, networks, cookies, and content change; results can vary between runs.
 
-Para el proceso recomendado, volvé a [How-to-test](How-to-test), [Color contrast](Color-contrast) y [Reading axe reports](Reading-axe-reports). Fuentes: https://www.w3.org/WAI/test-evaluate/ y https://www.w3.org/TR/WCAG22/.
+For the recommended process, see [How to test](How-to-test), [Color contrast](Color-contrast), and [Reading axe reports](Reading-axe-reports). References: https://www.w3.org/WAI/test-evaluate/ and https://www.w3.org/TR/WCAG22/.
