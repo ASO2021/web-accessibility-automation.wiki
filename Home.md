@@ -41,3 +41,8 @@ WCAG define criterios de éxito comprobables y niveles de conformidad A, AA y AA
 ## Alcance y responsabilidad
 
 Esta wiki es material técnico educativo y documenta el comportamiento del proyecto; no sustituye asesoramiento legal, investigación con personas con discapacidad, ni una evaluación integral. Las necesidades reales de las personas usuarias y el contexto del producto deben formar parte del proceso.
+
+## Profundizar
+
+- [Registrar hallazgos](Reporting-findings): plantilla de reporte reproducible.
+- [Guía del proyecto](Project-guide): comandos, estructura, informes y límites de esta implementación.
