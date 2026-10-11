@@ -1,60 +1,60 @@
-# Cómo evaluar una página sin sobreinterpretar el escaneo
+# How to test a page without overinterpreting a scan
 
-Una evaluación sólida tiene alcance definido, evidencia reproducible y una combinación de herramientas y revisión humana. Esta guía es un flujo práctico; para evaluar conformidad de un sitio completo, seguí [WCAG-EM](https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/).
+A sound evaluation has a defined scope, reproducible evidence, and a combination of tools and human review. This is a practical workflow; for evaluating a site's conformance, follow [WCAG-EM](https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/).
 
-## 1. Definí el alcance
+## 1. Define the scope
 
-Antes de probar, registrá:
+Before testing, record:
 
-- Producto, URL y entorno (producción, staging u otro).
-- Fecha, navegador, sistema operativo y viewport.
-- Versión WCAG y nivel que se pretende evaluar.
-- Páginas, componentes y recorridos incluidos y excluidos.
-- Estados relevantes: inicial, validación, error, éxito, expandido, seleccionado, con foco y responsive.
-- Autenticación o datos de prueba necesarios; nunca incluyas credenciales reales en evidencias.
+- Product, URL, and environment (production, staging, or other).
+- Date, browser, operating system, and viewport.
+- WCAG version and target conformance level.
+- Pages, components, and flows included and excluded.
+- Relevant states: initial, validation, error, success, expanded, selected, focused, and responsive.
+- Any authentication or test data needed; never include real credentials in evidence.
 
-Una única URL o captura no representa automáticamente una aplicación entera. Para muestreo formal, consultá el proceso WCAG-EM.
+A single URL or screenshot does not automatically represent an entire application. For formal sampling, consult the WCAG-EM process.
 
-## 2. Explorá la experiencia
+## 2. Explore the experience
 
-Recorré la página como una persona usuaria: entendé la estructura, encontrá controles, completá tareas y observá cómo cambian los estados. Identificá contenido dinámico, iframes, contenido externo y elementos que se cargan al desplazarse o interactuar. Anotá lo que el escaneo no podrá ver si no se activa antes.
+Navigate the page as a user would: understand its structure, locate controls, complete tasks, and observe state changes. Identify dynamic content, iframes, external content, and elements loaded on scroll or interaction. Note what the scan cannot see unless it is activated first.
 
-## 3. Ejecutá automatización
+## 3. Run automated checks
 
-En este repositorio, axe-core se ejecuta dentro de Selenium sobre el DOM actual. Instalá dependencias con “pip install -r requirements.txt”. Ejemplos:
+In this repository, axe-core runs through Selenium against the current DOM. Install dependencies with `pip install -r requirements.txt`. Examples:
 
-- “python scan.py https://example.com/” ejecuta las etiquetas WCAG configuradas.
-- “python scan_contrast.py https://example.com/” ejecuta el chequeo de contraste de texto.
-- “python scan_contrast.py https://example.com/ --headless” oculta el navegador.
-- “pytest -m unit” corre las pruebas unitarias.
-- “pytest” corre la suite completa, incluidos recorridos de navegador.
+- `python scan.py https://example.com/` runs the configured WCAG tags.
+- `python scan_contrast.py https://example.com/` runs the text-contrast check.
+- `python scan_contrast.py https://example.com/ --headless` hides the browser.
+- `pytest -m unit` runs unit tests.
+- `pytest` runs the full suite, including browser flows.
 
-El navegador es visible por defecto; “--slow-mo 3” agrega pausas durante las pruebas de pytest. La configuración de navegador y etiquetas está en config/settings.py.
+The browser is visible by default; `--slow-mo 3` adds pauses during pytest runs. Browser and tag settings are in `config/settings.py`.
 
-## 4. Revisá cada resultado
+## 4. Review every result
 
-Abrí los reportes JSON y HTML; para contraste también se genera Excel y CSS sugerido. Verificá la página, el estado, el selector, el contexto y el criterio. Tratá “incomplete” como revisión pendiente. Un selector o una recomendación de CSS no reemplaza la inspección del componente y su diseño.
+Open the JSON and HTML reports; the contrast scan also generates Excel and suggested CSS. Verify the page, state, selector, context, and criterion. Treat `incomplete` as pending review. A selector or CSS suggestion does not replace inspecting the component and its design.
 
-## 5. Completá pruebas manuales
+## 5. Complete manual testing
 
-Como mínimo, recorré los flujos principales con teclado y comprobá foco, orden, operación, nombres/etiquetas y mensajes. Probá ampliación y reflow cuando sea pertinente. Usá lector de pantalla y tecnologías de asistencia relevantes para el producto. WAI advierte que las herramientas ayudan pero ninguna determina por sí sola si un sitio cumple; se requiere evaluación humana: https://www.w3.org/WAI/test-evaluate/.
+At minimum, use the keyboard to complete key flows and check focus, order, operability, names/labels, and messages. Test zoom and reflow where relevant. Use a screen reader and assistive technologies relevant to the product. WAI notes that tools are helpful but no tool alone determines whether a site conforms; human evaluation is required: https://www.w3.org/WAI/test-evaluate/.
 
-## 6. Corregí y repetí
+## 6. Fix and retest
 
-Registrá el hallazgo, acordá una solución con diseño/desarrollo, probá el cambio en los estados afectados y repetí las mismas verificaciones. Asegurate de que la corrección no introduzca regresiones de color, foco, teclado o contenido. Conservá las salidas como evidencia de alcance acotado, no como certificación.
+Record the finding, agree on a solution with design/development, test the change in affected states, and repeat the same checks. Ensure the fix does not introduce regressions in color, focus, keyboard operation, or content. Keep outputs as evidence of limited scope, not as certification.
 
-## Checklist de cierre
+## Closing checklist
 
-- [ ] Alcance, versión, nivel y estados documentados.
-- [ ] Escaneos automáticos revisados; los casos incompletos tienen decisión/evidencia.
-- [ ] Teclado probado en recorridos clave.
-- [ ] Contenido y mensajes revisados en contexto.
-- [ ] Hallazgos con pasos y elementos reproducibles.
-- [ ] Reprueba posterior a la corrección.
-- [ ] Limitaciones y áreas no cubiertas informadas.
+- [ ] Scope, version, level, and states documented.
+- [ ] Automated scans reviewed; incomplete cases have a decision/evidence.
+- [ ] Keyboard tested on key flows.
+- [ ] Content and messages reviewed in context.
+- [ ] Findings include reproducible steps and elements.
+- [ ] Retest completed after fixes.
+- [ ] Limitations and uncovered areas reported.
 
-## Fuentes
+## Sources
 
-- WAI, evaluación: https://www.w3.org/WAI/test-evaluate/
+- WAI, evaluation: https://www.w3.org/WAI/test-evaluate/
 - WAI, WCAG-EM: https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/
