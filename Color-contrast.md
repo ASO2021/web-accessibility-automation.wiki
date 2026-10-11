@@ -47,3 +47,9 @@ Las propuestas son **sugerencias no aplicadas**. Se calculan desde datos HEX con
 - Understanding 1.4.3: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
 - Understanding 1.4.11: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
 - axe-core: https://github.com/dequelabs/axe-core
+
+### Alcance específico de axe en contraste
+
+La regla axe-core `color-contrast` evalúa contraste de texto y está asociada a WCAG 1.4.3; no debe interpretarse como una comprobación automática del criterio 1.4.11 para contraste no textual. Para controles, estados y gráficos necesarios, identifica los colores adyacentes y revisa manualmente 1.4.11 conforme al caso. La transparencia, gradientes, pseudo-elementos, bordes, capas superpuestas y contenido fuera del viewport pueden limitar lo que la regla determina; trata resultados incompletos o fondos que no puede resolver como pendientes de revisión, no como aprobación.
+
+Fuentes: [definición de la regla color-contrast en axe-core](https://github.com/dequelabs/axe-core/blob/44f5b6c5ef14bb02659bf3a47f6ef04d83dd2faa/lib/rules/color-contrast.json) · [Deque axe 4.10: color-contrast](https://dequeuniversity.com/rules/axe/4.10/color-contrast).
