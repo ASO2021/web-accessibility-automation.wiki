@@ -1,40 +1,40 @@
-# Leer resultados de axe sin declarar más de lo que prueban
+# Reading axe reports without overstating what they prove
 
-axe-core devuelve resultados agrupados por resultado de regla. La documentación define cuatro colecciones: “passes”, “violations”, “incomplete” e “inapplicable”. Revisá nodos, checks, selectores y contexto, no solo el contador.
+axe-core returns results grouped by rule outcome. Its documentation defines four collections: `passes`, `violations`, `incomplete`, and `inapplicable`. Review nodes, checks, selectors, and context—not just the counts.
 
-## Colecciones del resultado axe-core
+## axe-core result collections
 
-| Colección | Interpretación prudente |
+| Collection | Careful interpretation |
 | --- | --- |
-| passes | Check superado para los nodos/condiciones que axe evaluó en ese estado. No es una aprobación de la página completa. |
-| violations | Regla marcada como incumplida por el análisis automatizado. Inspeccioná el elemento y confirma que la regla aplica al contexto. |
-| incomplete | axe no pudo confirmar PASS o FAIL de forma automática. Requiere revisión adicional; no lo cuentes como conforme. |
-| inapplicable | No se encontraron nodos aplicables a esa regla en ese DOM. No significa que todos los criterios de accesibilidad hayan sido cubiertos. |
+| passes | The check passed for the nodes/conditions axe evaluated in that state. This is not approval of the entire page. |
+| violations | The automated analysis marked a rule as failed. Inspect the element and confirm the rule applies to the context. |
+| incomplete | axe could not automatically confirm PASS or FAIL. Further review is required; do not count it as conforming. |
+| inapplicable | No nodes applicable to that rule were found in that DOM. This does not mean all accessibility criteria were covered. |
 
-Un nodo suele contener “target” (selector), fragmento HTML, “any”, “all”, “none” y “failureSummary”. Los checks incluyen mensaje, impacto y, cuando corresponde, datos adicionales como colores y ratio. La estructura exacta depende de regla y versión; consultá la referencia de la versión instalada.
+A node often contains `target` (selector), an HTML snippet, `any`, `all`, `none`, and `failureSummary`. Checks include a message, impact, and, where applicable, additional data such as colors and ratio. The exact structure depends on the rule and version; consult the documentation for the installed version.
 
-Fuente oficial axe: https://www.deque.com/axe/core-documentation/api-documentation/.
+Official axe source: https://www.deque.com/axe/core-documentation/api-documentation/.
 
-## Impacto no es un nivel de conformidad
+## Impact is not a conformance level
 
-Los niveles WCAG A/AA/AAA y el campo de impacto de axe contestan preguntas diferentes. “Critical”, “serious”, “moderate” o “minor” son la clasificación que usa axe para priorizar impacto potencial; no reemplazan el nivel del criterio, una evaluación del impacto de negocio ni el juicio de severidad del equipo. Los criterios tienen que vincularse con sus tags WCAG y verificarse en la fuente normativa.
+WCAG levels A/AA/AAA and axe's impact field answer different questions. “Critical,” “serious,” “moderate,” or “minor” are axe's classifications of potential impact for prioritization; they do not replace a criterion's level, a business-impact assessment, or the team's severity judgment. Map findings to WCAG criteria and verify them against the normative source.
 
-## Cómo leer un resultado de contraste
+## How to read a contrast result
 
-- Identificá el selector/nodo y la condición visual donde se detectó.
-- Compará foreground, background, ratio medido y ratio esperado cuando estén disponibles.
-- Revisá el tamaño/peso de fuente y estados para confirmar el umbral correspondiente.
-- Si faltan colores, el fondo es ambiguo o el resultado es incompleto, dejá la conclusión abierta y revisá manualmente.
-- Una recomendación CSS generada es una propuesta, no una corrección aplicada ni una revalidación.
+- Identify the selector/node and the visual condition where it was detected.
+- Compare foreground, background, measured ratio, and expected ratio when available.
+- Review font size/weight and states to confirm the applicable threshold.
+- If colors are missing, the background is ambiguous, or the result is incomplete, leave the conclusion open and review manually.
+- Generated CSS advice is a proposal, not an applied fix or a revalidation.
 
-La hoja “Paleta” del Excel de este proyecto representa pares que el reporte pudo derivar de checks de contraste en passes, violations e incomplete. “Revisión manual” significa que no hay base suficiente para declarar el par aprobado o fallido. No es un inventario de todo color CSS ni de elementos no textuales.
+This project's Excel “Palette” sheet represents pairs the report could derive from contrast checks in passes, violations, and incomplete results. “Manual review” means there is not enough basis to declare the pair a pass or failure. It is not an inventory of all CSS colors or non-text elements.
 
-## Reportar resultados reproducibles
+## Reporting reproducible results
 
-Conservá la versión de axe, URL final, hora, navegador/viewport, estado de la página, selector, mensaje y evidencia. Si los resultados cambian, investigá cambios de contenido, estilos, estado, viewport y versiones antes de atribuir causa.
+Keep the axe version, final URL, time, browser/viewport, page state, selector, message, and evidence. If results change, investigate changes in content, styles, state, viewport, and versions before assigning a cause.
 
-## Fuentes
+## Sources
 
 - axe-core API: https://www.deque.com/axe/core-documentation/api-documentation/
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/
-- WAI sobre límites de las herramientas: https://www.w3.org/WAI/test-evaluate/tools/selecting/
+- WAI on tool limitations: https://www.w3.org/WAI/test-evaluate/tools/selecting/
