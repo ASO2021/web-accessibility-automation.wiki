@@ -1,48 +1,48 @@
-# Accesibilidad web, de la evidencia a la mejora
+# Web accessibility: from evidence to improvement
 
-Una guía práctica y verificable para evaluar páginas web con criterio, encontrar barreras y comunicar hallazgos que puedan corregirse. Combina estándares W3C, pruebas automatizadas y revisión manual: **ningún resultado automático, por sí solo, demuestra conformidad WCAG**.
+A practical, evidence-based guide to evaluating web pages, finding barriers, and communicating actionable findings. It combines W3C standards, automated checks, and manual review: **no automated result by itself demonstrates WCAG conformance**.
 
-> **Principio editorial:** cada criterio normativo enlaza a WCAG/WAI. Las recomendaciones de ingeniería se identifican como prácticas; no se presentan como requisitos del estándar.
+> **Editorial principle:** each normative criterion links to WCAG/WAI. Engineering recommendations are identified as practices, not presented as requirements of the standard.
 
-## Empezar aquí
+## Start here
 
-1. [Cómo evaluar una página](How-to-test): alcance, preparación, escaneo automatizado y revisión humana.
-2. [WCAG 2.2: criterios clave](WCAG-2.2): cómo interpretar niveles A/AA y criterios de contraste, teclado y foco.
-3. [Contraste de color](Color-contrast): ratios, excepciones, ejemplos y límites del análisis automático.
-4. [Teclado y foco](Keyboard-and-focus): recorrido reproducible y qué observar.
-5. [Entender los resultados de axe](Reading-axe-reports): `passes`, `violations`, `incomplete` e `inapplicable`.
-6. [Registrar y priorizar hallazgos](Reporting-findings): evidencia útil, alcance y seguimiento.
-7. [Este proyecto](Project-guide): instalación, comandos, reportes y límites reales.
+1. [How to test a page](How-to-test): scope, preparation, automated scans, and human review.
+2. [WCAG 2.2: key criteria](WCAG-2.2): interpreting levels A/AA and criteria for contrast, keyboard, and focus.
+3. [Color contrast](Color-contrast): ratios, exceptions, examples, and limits of automated analysis.
+4. [Keyboard and focus](Keyboard-and-focus): a reproducible walkthrough and what to observe.
+5. [Reading axe reports](Reading-axe-reports): `passes`, `violations`, `incomplete`, and `inapplicable`.
+6. [Reporting and prioritizing findings](Reporting-findings): useful evidence, scope, and follow-up.
+7. [This project](Project-guide): setup, commands, reports, and actual limitations.
 
-## Qué significa “accesible” en esta guía
+## What “accessible” means in this guide
 
-WCAG define criterios de éxito comprobables y niveles de conformidad A, AA y AAA. El objetivo de una evaluación debe declarar la versión, el nivel, las páginas, los estados y el contenido incluidos. Esta herramienta ejecuta axe-core con etiquetas WCAG A/AA configuradas en `config/settings.py`; eso es un **filtro automatizado**, no una evaluación completa WCAG-EM ni una declaración de conformidad.
+WCAG defines testable success criteria and conformance levels A, AA, and AAA. An evaluation should state the version, level, pages, states, and content included. This tool runs axe-core with WCAG A/AA tags configured in `config/settings.py`; that is an **automated filter**, not a complete WCAG-EM evaluation or a conformance claim.
 
-## Reglas de lectura de resultados
+## How to interpret results
 
-- **Violación (`violation`)**: axe encontró un incumplimiento automático según una regla. Revisá el nodo y el contexto antes de corregir.
-- **Revisión manual (`incomplete`)**: la herramienta no pudo decidir de forma concluyente. No lo cuentes como aprobado ni como fallo confirmado.
-- **Aprobado (`pass`)**: el elemento comprobado satisface esa regla en ese estado observado; no implica que la página completa sea accesible.
-- **No aplicable (`inapplicable`)**: no había contenido coincidente para esa regla en el estado analizado.
-- **Sin hallazgos automáticos** no significa “sin problemas”: teclado, lector de pantalla, comprensión, contenido y flujos reales exigen evaluación humana.
+- **Violation (`violation`)**: axe found an automated failure under a rule. Review the node and context before fixing it.
+- **Manual review (`incomplete`)**: the tool could not reach a conclusive decision. Do not count it as a pass or a confirmed failure.
+- **Pass (`pass`)**: the tested element passed that rule in the observed state; this does not mean the whole page is accessible.
+- **Not applicable (`inapplicable`)**: no matching content was present for that rule in the analyzed state.
+- **No automated findings** does not mean “no issues”: keyboard use, screen-reader experience, comprehension, content, and real task flows require human evaluation.
 
-## Flujo recomendado
+## Recommended workflow
 
-**Definir alcance → explorar páginas y estados → automatizar checks → revisar manualmente → registrar evidencia → corregir → volver a probar.** Repetí la evaluación sobre las mismas páginas, estados y condiciones para poder comparar antes/después. Para evaluaciones formales de un sitio completo, usá la metodología [WCAG-EM](https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/).
+**Define scope → explore pages and states → run automated checks → review manually → record evidence → fix → retest.** Repeat the evaluation on the same pages, states, and conditions to compare before and after. For formal evaluation of an entire site, use the [WCAG-EM methodology](https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/).
 
-## Fuentes normativas y oficiales
+## Normative and official sources
 
-- [WCAG 2.2, Recomendación W3C](https://www.w3.org/TR/WCAG22/)
-- [WAI: evaluar accesibilidad](https://www.w3.org/WAI/test-evaluate/)
+- [WCAG 2.2, W3C Recommendation](https://www.w3.org/TR/WCAG22/)
+- [WAI: Evaluating Web Accessibility](https://www.w3.org/WAI/test-evaluate/)
 - [WCAG-EM](https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/)
-- [axe-core: repositorio y documentación](https://github.com/dequelabs/axe-core)
-- [The axe-core API: resultados](https://www.deque.com/axe/core-documentation/api-documentation/)
+- [axe-core repository and documentation](https://github.com/dequelabs/axe-core)
+- [The axe-core API: results](https://www.deque.com/axe/core-documentation/api-documentation/)
 
-## Alcance y responsabilidad
+## Scope and responsibility
 
-Esta wiki es material técnico educativo y documenta el comportamiento del proyecto; no sustituye asesoramiento legal, investigación con personas con discapacidad, ni una evaluación integral. Las necesidades reales de las personas usuarias y el contexto del producto deben formar parte del proceso.
+This wiki is educational technical material and documents this project's behavior. It does not replace legal advice, research with people with disabilities, or a comprehensive evaluation. The real needs of users and the product context should be part of the process.
 
-## Profundizar
+## Go deeper
 
-- [Registrar hallazgos](Reporting-findings): plantilla de reporte reproducible.
-- [Guía del proyecto](Project-guide): comandos, estructura, informes y límites de esta implementación.
+- [Reporting findings](Reporting-findings): a reproducible issue-report template.
+- [Project guide](Project-guide): commands, structure, reports, and implementation limits.
